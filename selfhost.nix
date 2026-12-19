@@ -28,9 +28,8 @@
 
   users.groups.git = {};
   systemd.tmpfiles.rules = [
-    # mount tempfile for forgejo
     "d /var/lib/forgejo/custom 0755 git git - -"
-    "a+ /home/scarlet - - - - u:jellyfin:--x,m::--x"
+    "a+ /home/scarlet - - - - u:jellyfin:x,m::x"
   ];
 
   # --------------------------

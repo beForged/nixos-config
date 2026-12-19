@@ -4,7 +4,6 @@
 {
   config,
   pkgs,
-  nixpkgs-hyprland,
   ...
 }:
 # list packages installed in system profile tracking unstable branch
@@ -187,16 +186,37 @@ in {
   };
 
   # enable hyprland wayland
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-    # Hyprland >= 0.57 only reads hyprland.lua (it auto-generated a default one
-    # on first launch, wiping our config). Pin 0.56.2 until the config is
-    # migrated to lua, see nixpkgs-hyprland in flake.nix.
-    package = nixpkgs-hyprland.legacyPackages.x86_64-linux.hyprland;
+  # programs.hyprland = {
+  #   enable = true;
+  #   xwayland.enable = true;
+  # };
+
+  programs.niri.enable = true;
+
+  environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".text = builtins.toJSON {
+    rules = [
+      {
+        pattern = {
+          feature = "procname";
+          matches = "niri";
+        };
+        profile = "Limit Free Buffer Pool On Wayland Compositors";
+      }
+    ];
+    profiles = [
+      {
+        name = "Limit Free Buffer Pool On Wayland Compositors";
+        settings = [
+          {
+            key = "GLVidHeapReuseRatio";
+            value = 0;
+          }
+        ];
+      }
+    ];
   };
 
-  # no X server / display manager, hyprland is started from tty1 (see zsh.nix).
+  # no X server / display manager, niri is started from tty1 (see zsh.nix).
   # videoDrivers still selects the nvidia driver for wayland
   services.xserver.videoDrivers = ["nvidia"];
 
@@ -365,6 +385,7 @@ in {
   networking.firewall = {
     # 80 for traefik
     interfaces.tailscale0.allowedTCPPorts = [22 80 2222 32400];
+    interfaces.enp24s0.allowedTCPPorts = [22];
     # networking.firewall.allowedUDPPorts = [ ... ];
   };
   # Or disable the firewall altogether.
