@@ -31,7 +31,7 @@ in {
             accel-profile "flat"
         }
 
-        focus-follows-mouse max-scroll-amount="0%"
+        focus-follows-mouse max-scroll-amount="25%"
 
         mod-key "Alt"
         mod-key-nested "Super"
@@ -55,12 +55,12 @@ in {
     }
 
     layout {
-        gaps 12
+        gaps 24
         struts {
-            left -4
-            right -4
-            top -4
-            bottom -4
+            left -16
+            right -16
+            top -16
+            bottom -16
         }
 
         default-column-width { proportion 0.5; }
@@ -87,6 +87,7 @@ in {
     window-rule {
         geometry-corner-radius 10
         clip-to-geometry true
+        open-maximized-to-edges false
 
         background-effect {
             blur true

@@ -385,6 +385,7 @@ in {
   networking.firewall = {
     # 80 for traefik
     interfaces.tailscale0.allowedTCPPorts = [22 80 2222 32400];
+    interfaces.enp24s0.allowedTCPPorts = [22];
     # networking.firewall.allowedUDPPorts = [ ... ];
   };
   # Or disable the firewall altogether.
